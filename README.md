@@ -573,7 +573,7 @@ flowchart LR
 
 ## 🤝 Upstream open-source contributions
 
-<a href="https://github.com/search?q=author%3Aharshit3355+is%3Apr+is%3Amerged+-user%3Aharshit3355&type=pullrequests"><img src="assets/merged.svg" alt="Merged upstream into: Argo CD, Prefect, Docker official images, docker-mailserver, reviewdog, helm-dashboard, kubecolor, cdk-from-cfn, ScyllaDB python-driver, redis_exporter, vfox, kor, docker-minecraft-server, Kavita, Consolonia" width="100%" /></a>
+<a href="https://github.com/search?q=author%3Aharshit3355+is%3Apr+is%3Amerged+-user%3Aharshit3355&type=pullrequests"><img src="assets/merged.svg" alt="Merged upstream into: Argo CD, tflint, Prefect, Docker official images, docker-mailserver, reviewdog, helm-dashboard, kubecolor, cdk-from-cfn, ScyllaDB python-driver, redis_exporter, vfox, kor, docker-minecraft-server, Kavita, Consolonia" width="100%" /></a>
 
 **50+ pull requests merged** into other people's projects.
 [See every merged PR →](https://github.com/search?q=author%3Aharshit3355+is%3Apr+is%3Amerged+-user%3Aharshit3355&type=pullrequests)
@@ -584,6 +584,7 @@ flowchart LR
 
 | Project | Contribution |
 | --- | --- |
+| [terraform-linters/tflint](https://github.com/terraform-linters/tflint/pull/2702) | Terraform linting: `tflint --recursive` no longer inspects nothing and exits 0 when the `--chdir` base directory starts with a dot, for example `--chdir=..`
 | [argoproj/argo-cd](https://github.com/argoproj/argo-cd/pull/31306) | GitOps CLI: `argocd login` rejects a server address that has a URL scheme and says to remove it, instead of failing later with "too many colons in address" |
 | [stern/stern](https://github.com/stern/stern/pull/423) | Kubernetes log tailing: expand `~` in the `--template-file` path |
 | [getsotto/sotto](https://github.com/getsotto/sotto/pull/862) | Secret manager CLI: test that `sotto run` injects secret values literally and warns about an overridden variable without leaking its value |

@@ -302,7 +302,7 @@ def project_card(name, kicker, color, desc, caption, rows, top):
 
 
 # ------------------------------------------------------------ merged upstream
-MERGED = [("argoproj", "argo-cd"), ("PrefectHQ", "prefect"), ("docker-library", "official-images"),
+MERGED = [("argoproj", "argo-cd"), ("terraform-linters", "tflint"), ("PrefectHQ", "prefect"), ("docker-library", "official-images"),
           ("docker-mailserver", "docker-mailserver"),
           ("reviewdog", "reviewdog"), ("komodorio", "helm-dashboard"), ("kubecolor", "kubecolor"),
           ("cdklabs", "cdk-from-cfn"), ("scylladb", "python-driver"), ("oliver006", "redis_exporter"),
@@ -318,7 +318,7 @@ def avatar(owner):
 
 
 def merged():
-    W, H, per = 1200, 352, 8  # 15 logos: 8 + 7 keeps two rows
+    W, H, per = 1200, 352, 8  # 16 logos: 8 + 8 keeps two rows
     cw = (W - 96) / per
     b = [card_bg(W, H), text(48, 58, "Merged upstream into", 24, TEXT, 700),
          text(W - 48, 58, "50+ pull requests", 20, BLUE, 700, anchor="end")]
