@@ -180,7 +180,7 @@ TILES = [
     ("3 yrs", "DevOps in production", "Sole DevOps engineer, Azure + AWS", (BLUE, VIOLET)),
     ("29 × 3", "container apps × environments", "85+ Terraform resources per env", (VIOLET, "#f0abfc")),
     ("10k+", "requests a day", "from 250+ users, with auto-rollback", ("#22d3ee", BLUE)),
-    ("2", "Kubernetes tools in Go", "released with SLSA build provenance", (GREEN, "#22d3ee")),
+    ("9", "DevOps tools I built", "2 installable, 7 with public source", (GREEN, "#22d3ee")),
     ("18", "benchmarked prototypes", "method, numbers and limits in each", (AMBER, "#fb923c")),
     ("50+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
 ]
@@ -287,18 +287,80 @@ PROJECTS = {
 }
 
 
-def project_card(name, kicker, color, desc, caption, rows, top):
-    W, H = 600, 300
+def project_card(name, kicker, color, desc, caption, rows, top, note=""):
+    """note: a qualifier line under the bars (where the numbers came from). Cards with a note are
+    taller and fit 2 or 3 bar rows; all of them share one height so a grid of them lines up."""
+    W, H = 600, 380 if note else 300
+    lines = textwrap.wrap(desc, 58)
+    assert len(lines) <= 2, f"{name}: description wraps to {len(lines)} lines"
     b = [card_bg(W, H, 20)]
     part, _ = chip(32, 28, kicker, color, 11, 26, 1.2)
     b.append(part)
     b.append(text(32, 96, name, 24, TEXT, 700, "mono"))
-    for i, line in enumerate(textwrap.wrap(desc, 58)[:2]):
+    for i, line in enumerate(lines):
         b.append(text(32, 130 + i * 24, line, 16, SOFT))
     b.append(text(32, 196, caption.upper(), 12, MUTED, 600, extra='letter-spacing=".8"'))
-    b.append(bars(32, 224, 536, rows, top, 40, 14))
-    return svg(W, H, b, f"{name}: {desc} {caption}: " + ", ".join(f"{l} {s}" for l, _, s, _ in rows),
-               defs=CARD_GRADIENT)
+    b.append(bars(32, 224, 536, rows, top, 40 if len(rows) > 2 or not note else 60, 14))
+    if note:
+        b.append(text(32, H - 26, note, 13, MUTED))
+    return svg(W, H, b, f"{name}: {desc} {caption}: " + ", ".join(f"{l} {s}" for l, _, s, _ in rows)
+               + (f". {note}" if note else ""), defs=CARD_GRADIENT)
+
+
+# Tools whose source is public for reading only (all rights reserved). Numbers from each repo's README.
+SOURCE_PUBLIC = {
+    "kql-cutover": ("AZURE MONITOR · KQL MIGRATION · C#", "#22d3ee",
+                    "Moves KQL off the legacy Container Apps log tables and proves each rewrite row by row.",
+                    "Wrong rewrites in 956 public queries · lower is better",
+                    [("kql-cutover", 1, "1", "#22d3ee"), ("Naive sed: strip every suffix", 32, "32", DIM),
+                     ("Migration guide as find-and-replace", 163, "163", DIM)], 163,
+                    "Synthetic rows on the local Kusto emulator, not a live workspace"),
+    "sigverify-conformance": ("SUPPLY CHAIN · IMAGE SIGNATURES", "#f0abfc",
+                              "Checks that Kyverno and policy-controller admit exactly the images cosign "
+                              "verify accepts.",
+                              "Admission verdicts · 14 cases × 8 policies",
+                              [("Correct", 108, "108", "#f0abfc"), ("False accepts", 2, "2", RED),
+                               ("False rejects", 2, "2", AMBER)], 112,
+                              "kind cluster, local test CA, no public Sigstore"),
+    "budgetproof": ("LLM GATEWAY · BUDGET CAPS · GO", AMBER,
+                    "Replays LiteLLM budget-cap failures against a pinned image and config, on a local "
+                    "fake provider.",
+                    "30-request burst at a 10-request cap · requests served",
+                    [("Cap", 10, "10 · $0.10", DIM), ("Reservation on (default)", 10, "10 · cap held 5/5", AMBER),
+                     ("Reservation off", 30, "30 · 3× the cap, 5/5", RED)], 30,
+                    "LiteLLM v1.111.0 · local fake provider, one replica, laptop scale"),
+    "argocd-crd-health": ("ARGO CD · CRD HEALTH CHECKS · GO", "#fb923c",
+                          "Gives each CRD kind Argo CD has no health check for one generic check, so "
+                          "sync waves wait.",
+                          "Shown as fine today, surfaced · 152 unseen kinds",
+                          [("Failures surfaced", 131 / 218 * 100, "131 of 218", "#fb923c"),
+                           ("In-progress surfaced", 183 / 240 * 100, "183 of 240", "#fb923c"),
+                           ("Argo CD with no check", 0, "0", DIM)], 100,
+                          "27 false alarms in 217 healthy objects · Argo CD v3.6.2 test fixtures"),
+    "keda-scaler-wait-slo": ("KEDA EXTERNAL SCALER · GO", BLUE,
+                             "Scales queue workers to a wait-time target, like at most 1% of messages "
+                             "waiting over 30 s.",
+                             "Replica-hours at the same lateness · lower is better",
+                             [("This scaler", 98531, "98,531", BLUE),
+                              ("KEDA queue-length scaling", 106856, "106,856 · +8.4%", DIM),
+                              ("HPA CPU target", 150784, "150,784 · +53%", DIM)], 150784,
+                             "225M messages, 306 held-out queues · simulated HPA loop"),
+    "kubectl-hpa-tune": ("KUBECTL PLUGIN · HPA BEHAVIOR · GO", GREEN,
+                         "Recommends an HPA spec.behavior by replaying a workload's own CPU history "
+                         "through an HPA simulator.",
+                         "Scale events per hour · 722 held-out services",
+                         [("Kubernetes default", 3.431, "3.431", DIM),
+                          ("Common practice, fixed", 2.567, "2.567 · −25.2%", DIM),
+                          ("Tuned per service", 2.378, "2.378 · −30.7%", GREEN)], 3.431,
+                         "Alibaba 2022 trace replay · a fixed setting did about as well"),
+    "azure-whatif-filter": ("AZURE IaC · WHAT-IF NOISE · GO", VIOLET,
+                            "Drops what-if noise only where a cited rule allows it; any line no rule "
+                            "matches is kept.",
+                            "Public what-if recordings and docs examples",
+                            [("Real property changes kept", 100, "23 of 23", VIOLET),
+                             ("Noise lines removed", 2 / 7 * 100, "2 of 7", DIM)], 100,
+                            "No live Azure · older rules hid 1 real change; narrowed since"),
+}
 
 
 # ------------------------------------------------------------ merged upstream
@@ -376,6 +438,7 @@ def main():
     files = {"hero": hero(), "glance": glance(), "merged": merged(), "certs": certs(), "footer": footer()}
     files.update({k: tool_card(**v) for k, v in TOOLS.items()})
     files.update({f"proj-{k}": project_card(k, *v) for k, v in PROJECTS.items()})
+    files.update({f"tool-{k}": project_card(k, *v) for k, v in SOURCE_PUBLIC.items()})
     for stem, content in files.items():
         root = ET.fromstring(content)  # self-check: every file must be well-formed SVG
         assert root.tag.endswith("svg") and root.get("viewBox"), stem

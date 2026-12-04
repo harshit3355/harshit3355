@@ -13,7 +13,7 @@
 
 ## 👋 About me
 
-<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 2 Kubernetes tools in Go; 18 benchmarked prototypes; 50+ pull requests merged upstream" width="100%" />
+<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 9 DevOps tools I built; 18 benchmarked prototypes; 50+ pull requests merged upstream" width="100%" />
 
 I'm a DevOps engineer with **3 years** in cloud infrastructure. In my current role I'm the sole DevOps
 engineer on **ciATHENA**, an agentic AI analytics platform for life-sciences clients. I took it from its
@@ -40,7 +40,7 @@ them on Medium, and contribute fixes upstream.
 - **Azure + AWS in production**: Container Apps, ECS Fargate, Terraform, GitHub Actions / Azure DevOps, OIDC, Entra SSO.
 - **AI infrastructure on regulated data**: Azure OpenAI and AWS Bedrock, ISO 27001 evidence, SOC 2 preparation.
 - **Certified**: AWS CloudOps Engineer – Associate, HashiCorp Terraform Associate (004).
-- **Proof beyond the day job**: two installable Kubernetes tools in Go (an Argo Rollouts canary plugin and a Vertical Pod Autoscaler memory recommender), 18 benchmarked open-source prototypes, 50+ PRs merged upstream, 10 technical articles.
+- **Proof beyond the day job**: two installable Kubernetes tools in Go (an Argo Rollouts canary plugin and a Vertical Pod Autoscaler memory recommender), seven more DevOps tools with public source (Argo CD, KEDA, HPA, image-signature admission, Azure what-if, KQL migration, LLM gateway budgets), 18 benchmarked open-source prototypes, 50+ PRs merged upstream, 10 technical articles.
 
 📬 [harshitnagila3355@gmail.com](mailto:harshitnagila3355@gmail.com) · [LinkedIn](https://linkedin.com/in/harshit555)
 
@@ -50,11 +50,11 @@ them on Medium, and contribute fixes upstream.
 <summary><b>🛠️ Engineer? Start with these three repos</b></summary>
 <br/>
 
-1. [**policy-synapse**](https://github.com/harshit3355/policy-synapse): one policy, four enforcement points, and a differential tester that catches where they disagree.
-2. [**hephaestus-ledger**](https://github.com/harshit3355/hephaestus-ledger): signing the image is not enough. This proves every live AI deployment part came from the approved release.
-3. [**chaos-witness**](https://github.com/harshit3355/chaos-witness): chaos tests aimed at the guarantees you promised, scored by how many of them a campaign actually checked.
+1. [**kql-cutover**](https://github.com/harshit3355/kql-cutover): moves KQL off the legacy Azure Container Apps log tables and proves each rewrite on the Kusto emulator. 1 wrong rewrite in 956 public queries, against 163 for the migration guide applied as find-and-replace.
+2. [**sigverify-conformance**](https://github.com/harshit3355/sigverify-conformance): do Kyverno and policy-controller admit exactly what `cosign verify` accepts? 108 of 112 verdicts right; the 4 wrong ones reproduce open upstream issues.
+3. [**argocd-crd-health**](https://github.com/harshit3355/argocd-crd-health): Argo CD shows custom resources it has no health check for as fine. One generic check per kind surfaces 131 of 218 hidden failures on kinds it never saw.
 
-Each repo has its architecture diagram, the benchmark and the limits in its README.
+Each README has the method, the benchmark and the limits.
 
 </details>
 
@@ -70,7 +70,14 @@ Each repo has its architecture diagram, the benchmark and the limits in its READ
 
 ---
 
-## 🧰 Tools you can install
+## 🧰 Tools I built
+
+Nine tools for Kubernetes, Argo CD, KEDA, Azure and LLM gateways. Each README gives the method, the
+measured result and the limits.
+
+### Tools you can install
+
+Apache-2.0, released with binaries, SHA-256 sums and SLSA build provenance.
 
 <a href="https://github.com/harshit3355/rollouts-plugin-metric-sequential"><img src="assets/tool-rollouts.svg" alt="rollouts-plugin-metric-sequential: Argo Rollouts metric plugin in Go. Worst false-rollback rate 1.7%, against 30.6% for a z-test checked every interval and 99.2% for a 2x threshold rule." width="100%" /></a>
 
@@ -84,6 +91,36 @@ Each repo has its architecture diagram, the benchmark and the limits in its READ
 | --- | --- |
 | [**rollouts-plugin-metric-sequential**](https://github.com/harshit3355/rollouts-plugin-metric-sequential) | Argo Rollouts metric plugin in Go. Aborts a canary when Prometheus error counts show a real regression, using a sequential test that stays valid however often Argo checks it. **Worst false rollback 1.7%, against 30.6% for a z-test checked every interval; a 2x regression is caught in about 7 intervals.** A kind end-to-end test in CI runs it inside the real Argo Rollouts controller. [v0.1.0](https://github.com/harshit3355/rollouts-plugin-metric-sequential/releases/tag/v0.1.0) ships with SHA-256 sums and SLSA build provenance. |
 | [**vpa-recommender-oom-budget**](https://github.com/harshit3355/vpa-recommender-oom-budget) | Alternative Vertical Pod Autoscaler recommender in Go. You set an OOM-kill budget and it sizes each container's memory to meet it, with one margin calibrated on the whole fleet's history. On a held-out sample of Google's public Borg trace (3,179 tasks), **asked for 0.01 OOM kills per container-day, got 0.0101; asked 0.003, got 0.0030.** It does not save memory: at the same OOM rate it needs within 2 to 4% of what VPA's and KRR's defaults need. A kind end-to-end test in CI runs it with the real VPA 1.8.1 updater and admission controller. [v0.1.0](https://github.com/harshit3355/vpa-recommender-oom-budget/releases/tag/v0.1.0) ships binaries, a container image, SHA-256 sums and SLSA build provenance. |
+
+</details>
+
+### Tools I built (source public)
+
+The code is published for reading; all rights reserved.
+
+<p align="center">
+  <a href="https://github.com/harshit3355/kql-cutover"><img src="assets/tool-kql-cutover.svg" alt="kql-cutover: wrong rewrites in 956 public queries, 1 against 32 for a naive sed and 163 for the migration guide applied as find-and-replace. Synthetic rows on the local Kusto emulator." width="49%" /></a>
+  <a href="https://github.com/harshit3355/sigverify-conformance"><img src="assets/tool-sigverify-conformance.svg" alt="sigverify-conformance: 108 of 112 admission verdicts correct, 2 false accepts and 2 false rejects. kind cluster, local test CA." width="49%" /></a>
+  <a href="https://github.com/harshit3355/budgetproof"><img src="assets/tool-budgetproof.svg" alt="budgetproof: 30-request burst at a 10-request cap on LiteLLM v1.111.0. Reservation on: 10 served, cap held in 5 of 5. Reservation off: 30 served, 3x the cap in 5 of 5." width="49%" /></a>
+  <a href="https://github.com/harshit3355/argocd-crd-health"><img src="assets/tool-argocd-crd-health.svg" alt="argocd-crd-health: on 152 unseen kinds, surfaces 131 of 218 failures and 183 of 240 in-progress objects that Argo CD shows as fine today; 27 false alarms in 217 healthy objects." width="49%" /></a>
+  <a href="https://github.com/harshit3355/keda-scaler-wait-slo"><img src="assets/tool-keda-scaler-wait-slo.svg" alt="keda-scaler-wait-slo: replica-hours at the same lateness, 98,531 against 106,856 for KEDA queue-length scaling and 150,784 for an HPA CPU target. Simulated HPA loop." width="49%" /></a>
+  <a href="https://github.com/harshit3355/kubectl-hpa-tune"><img src="assets/tool-kubectl-hpa-tune.svg" alt="kubectl-hpa-tune: scale events per hour on 722 held-out services, 3.431 for the Kubernetes default, 2.567 for a fixed common setting, 2.378 tuned per service." width="49%" /></a>
+  <a href="https://github.com/harshit3355/azure-whatif-filter"><img src="assets/tool-azure-whatif-filter.svg" alt="azure-whatif-filter: on public what-if recordings and docs examples, 23 of 23 real property changes kept and 2 of 7 noise lines removed. No live Azure." width="49%" /></a>
+</p>
+
+<details>
+<summary><b>What each one does, with its numbers and limits</b></summary>
+<br/>
+
+| Tool | What it does |
+| --- | --- |
+| [**kql-cutover**](https://github.com/harshit3355/kql-cutover) | Moves KQL alert rules, workbooks and saved searches off the legacy Azure Container Apps log tables. It rewrites each query on Kusto's semantic model, refuses what it can't move safely, and proves each rewrite row by row on the local Kusto emulator. **On 956 public queries: 1 wrong rewrite (a tie in `arg_max`, checked by hand), against 163 for Microsoft's migration guide applied as find-and-replace and 32 for a naive sed; 212 refused with the reason.** Synthetic rows on the emulator, not a live Log Analytics workspace. |
+| [**sigverify-conformance**](https://github.com/harshit3355/sigverify-conformance) | Checks whether Kubernetes admission controllers admit exactly the images `cosign verify` accepts, in every format cosign v2 and v3 sign in, on registries with and without the OCI referrers API. **108 of 112 verdicts correct. 2 false accepts: Kyverno v1.20.0 admits another team's image when the keyless identity is pinned only by `subjectExpression`. 2 false rejects: policy-controller v0.15.1 refuses cosign v3's default key-signed bundle.** Both reproduce open upstream issues. kind cluster with a local test CA, no public Sigstore. |
+| [**budgetproof**](https://github.com/harshit3355/budgetproof) | Test harness for LiteLLM budget caps. It replays concurrent bursts, evicted Redis counters and a stalled database against a pinned LiteLLM image and config, and checks spend against what a local fake provider served. **LiteLLM v1.111.0 with the default config held all four invariants in 25 of 25 repeats. With budget reservation off, a 30-request burst at a 10-request cap spent 3x the cap in 5 of 5 repeats.** One replica, laptop scale. |
+| [**argocd-crd-health**](https://github.com/harshit3355/argocd-crd-health) | Finds the custom resource kinds Argo CD has no health check for and generates one generic, conventions-based check per kind, so the app stops showing Healthy over a failed resource and sync waves wait. **On 152 kinds it never saw (734 objects from Argo CD v3.6.2's own test fixtures), it surfaces 131 of 218 failures and 183 of 240 in-progress objects that Argo CD shows as fine today: 57.9% agreement with the hand-written checks, against 16.9% for kstatus.** The cost: 27 false alarms in 217 healthy objects. |
+| [**keda-scaler-wait-slo**](https://github.com/harshit3355/keda-scaler-wait-slo) | KEDA external scaler that takes a wait-time target ("at most 1% of messages wait longer than 30 s") instead of messages per replica. **On 225 million messages from 306 held-out queue-triggered functions, it matched KEDA queue-length scaling's lateness (1.56%) with 98,531 replica-hours against 106,856 (+8.4%); an HPA CPU target needed 150,784 (+53%).** Asked for 1% late, it got 1.56%. A simulated HPA loop over a public Azure Functions trace; it loses when the wait target is no longer than pod start-up. |
+| [**kubectl-hpa-tune**](https://github.com/harshit3355/kubectl-hpa-tune) | kubectl plugin that recommends an HPA `spec.behavior` (stabilization windows and rate policies) by replaying a workload's own CPU history through a simulator of the HPA controller. **On 722 held-out services from Alibaba's 2022 trace, scale events per hour fell 30.7% against the Kubernetes default. A fixed common-practice setting did about as well (25.2%, with less under-provisioning).** On a real HPA in kind: 12 scale events with the default, 3 with the recommendation (one workload, one run each). |
+| [**azure-whatif-filter**](https://github.com/harshit3355/azure-whatif-filter) | Filters noise out of `az deployment what-if` output. A line is dropped only when a rule backed by a cited issue allows it, every line no rule matches is kept, and the exit code is 2 when real changes remain. **On public what-if recordings and documentation examples, it hid 0 of 23 real property changes and removed 2 of 7 noise lines.** An earlier rule set hid 1 real change on held-out issues and was narrowed since. No live Azure subscription was used. |
 
 </details>
 
@@ -149,7 +186,7 @@ Also: [gh-oidc-trust-fixtures](https://github.com/harshit3355/gh-oidc-trust-fixt
 
 ## 🗺️ Architecture diagrams
 
-Every project ships its architecture as a diagram. Click one to open it, then drag to pan and scroll to zoom.
+The installable tools and the prototypes ship their architecture as a diagram. Click one to open it, then drag to pan and scroll to zoom.
 
 <details>
 <summary><b>rollouts-plugin-metric-sequential</b>: anytime-valid canary analysis inside Argo Rollouts</summary>
