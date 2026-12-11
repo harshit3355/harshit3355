@@ -623,6 +623,7 @@ flowchart LR
 | --- | --- |
 | [terraform-linters/tflint](https://github.com/terraform-linters/tflint/pull/2702) | Terraform linting: `tflint --recursive` no longer inspects nothing and exits 0 when the `--chdir` base directory starts with a dot, for example `--chdir=..`
 | [argoproj/argo-cd](https://github.com/argoproj/argo-cd/pull/31306) | GitOps CLI: `argocd login` rejects a server address that has a URL scheme and says to remove it, instead of failing later with "too many colons in address" |
+| [stakater/Reloader](https://github.com/stakater/Reloader/pull/1288) | Kubernetes config reloads: a Webex alert sink (`ALERT_SINK=webex`), so reload alerts reach Webex without a translating proxy |
 | [stern/stern](https://github.com/stern/stern/pull/423) | Kubernetes log tailing: expand `~` in the `--template-file` path |
 | [getsotto/sotto](https://github.com/getsotto/sotto/pull/862) | Secret manager CLI: test that `sotto run` injects secret values literally and warns about an overridden variable without leaking its value |
 | [version-fox/vfox](https://github.com/version-fox/vfox/pull/819) | CI: check the formatting of the Go, Lua and Bash scripts |
