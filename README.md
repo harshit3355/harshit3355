@@ -685,14 +685,22 @@ flowchart LR
 
 I write up each project on [Medium](https://medium.com/@harshitnagila555): the problem, what I built, the numbers and the limits.
 
+- [Green on Day 1, Green on Day 90: Did the Control Actually Operate?](https://medium.com/@harshitnagila555/green-on-day-1-green-on-day-90-did-the-control-actually-operate-2f2b8b642881)
+- [Which Change Made the AI Bill Jump?](https://medium.com/@harshitnagila555/which-change-made-the-ai-bill-jump-f4b11b59d454)
+- [Canarying an LLM Feature When the Judge Is Biased](https://medium.com/@harshitnagila555/canarying-an-llm-feature-when-the-judge-is-biased-11caad5606d8)
 - [5.5% Recall, 1 Real Change Hidden: Filtering Azure What-If Noise](https://medium.com/@harshitnagila555/5-5-recall-1-real-change-hidden-filtering-azure-what-if-noise-d10904c1a71d)
 - [Ask for 0.01 OOM Kills a Day, Get 0.0101: A VPA Recommender](https://medium.com/@harshitnagila555/ask-for-0-01-oom-kills-a-day-get-0-0101-a-vpa-recommender-b00cf9451067)
 - [31% Fewer HPA Scale Events, and a Fixed Setting Did About as Well](https://medium.com/@harshitnagila555/31-fewer-hpa-scale-events-and-a-fixed-setting-did-about-as-well-7de96bcb80cf)
+- [Your AI Agent Can Send the Refund. Can It Unsend It?](https://medium.com/@harshitnagila555/your-ai-agent-can-send-the-refund-can-it-unsend-it-c6c72514aa99)
 - [8% Fewer Replica-Hours: Scaling Queue Workers to a Wait Target](https://medium.com/@harshitnagila555/8-fewer-replica-hours-scaling-queue-workers-to-a-wait-target-d460f2bc885e)
 - [57.9% vs 0%: Health Checks for the CRDs Argo CD Doesn't Know](https://medium.com/@harshitnagila555/57-9-vs-0-health-checks-for-the-crds-argo-cd-doesnt-know-2e2ccd165ca2)
 - [30 Requests, a Cap of 10: Do LiteLLM Budgets Hold Under Load?](https://medium.com/@harshitnagila555/30-requests-a-cap-of-10-do-litellm-budgets-hold-under-load-65bc7484adc8)
 - [108 of 112: Do Kubernetes Admission Controllers Agree With Cosign?](https://medium.com/@harshitnagila555/108-of-112-do-kubernetes-admission-controllers-agree-with-cosign-e23da87a488b)
 - [163 Broken vs 1: Moving KQL Off Legacy Container Apps Tables](https://medium.com/@harshitnagila555/163-broken-vs-1-moving-kql-off-legacy-container-apps-tables-08ba9b70ccc6)
+- [The Key Nobody Wants to Rotate](https://medium.com/@harshitnagila555/the-key-nobody-wants-to-rotate-090ed2b7163f)
+- [Who Can Actually Assume Your CI Role?](https://medium.com/@harshitnagila555/who-can-actually-assume-your-ci-role-8921adea4ffd)
+- [The Last Clean Window: Why Carbon-Aware Schedulers Miss Deadlines](https://medium.com/@harshitnagila555/the-last-clean-window-why-carbon-aware-schedulers-miss-deadlines-eba9a8b7bcbc)
+- [Your Canary Analysis Checks Every Minute. Its Statistics Assume You Check Once.](https://medium.com/@harshitnagila555/your-canary-analysis-checks-every-minute-its-statistics-assume-you-check-once-c747072e73b3)
 - [Your Chaos Test Passed. Which Guarantee Did It Actually Check?](https://medium.com/@harshitnagila555/your-chaos-test-passed-which-guarantee-did-it-actually-check-b34b55fc8353)
 - [The Linter Should Not Hold the Keys to the Kingdom](https://medium.com/@harshitnagila555/the-linter-should-not-hold-the-keys-to-the-kingdom-6a7d0e97580d)
 - [Right Service, Wrong Fix](https://medium.com/@harshitnagila555/right-service-wrong-fix-adc57294a60e)
