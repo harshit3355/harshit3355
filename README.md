@@ -761,7 +761,7 @@ I write up each project on [Medium](https://medium.com/@harshitnagila555): the p
 
 <div align="center">
 
-<sub>MCA, Manipal University Jaipur (CGPA 9.01) · BCA, Chandigarh University · Employee of the Quarter, Q1 2025<br/>
+<sub>MCA, Manipal University Jaipur (CGPA 8.84) · BCA, Chandigarh University · Employee of the Quarter, Q1 2025<br/>
 Former GDSC Cloud Lead: taught cloud to 500+ students through hands-on workshops</sub>
 
 <img src="assets/footer.svg" alt="" width="100%" />
