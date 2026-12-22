@@ -360,6 +360,12 @@ SOURCE_PUBLIC = {
                             [("Real property changes kept", 100, "23 of 23", VIOLET),
                              ("Noise lines removed", 2 / 7 * 100, "2 of 7", DIM)], 100,
                             "No live Azure · older rules hid 1 real change; narrowed since"),
+    "privatelink-dns-lint": ("AZURE PRIVATE LINK · DNS · GO", "#2dd4bf",
+                             "Checks that Azure private endpoints in Terraform and Bicep resolve privately, "
+                             "and proves it with CoreDNS.",
+                             "623 fully checked endpoints in 2,998 public units",
+                             [("Broken as written", 151, "151", "#2dd4bf"), ("Ok as written", 472, "472", DIM)], 623,
+                             "CoreDNS on 127.0.0.1, no live Azure · with the fix, all 754 names private"),
 }
 
 
