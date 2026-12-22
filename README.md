@@ -687,6 +687,7 @@ flowchart LR
 
 I write up each project on [Medium](https://medium.com/@harshitnagila555): the problem, what I built, the numbers and the limits.
 
+- [Green Build, Broken App: Scoring Dependency Updates by What Your Code Actually Calls](https://medium.com/@harshitnagila555/green-build-broken-app-scoring-dependency-updates-by-what-your-code-actually-calls-8dabe187efb1)
 - [Green on Day 1, Green on Day 90: Did the Control Actually Operate?](https://medium.com/@harshitnagila555/green-on-day-1-green-on-day-90-did-the-control-actually-operate-2f2b8b642881)
 - [Which Change Made the AI Bill Jump?](https://medium.com/@harshitnagila555/which-change-made-the-ai-bill-jump-f4b11b59d454)
 - [Canarying an LLM Feature When the Judge Is Biased](https://medium.com/@harshitnagila555/canarying-an-llm-feature-when-the-judge-is-biased-11caad5606d8)
