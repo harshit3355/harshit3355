@@ -632,6 +632,7 @@ flowchart LR
 | [kubeshark/kubeshark](https://github.com/kubeshark/kubeshark/pull/1983) | Kubernetes traffic observability: syncing scripts updates an existing script in place instead of sometimes adding a duplicate, which depended on Go's random map order |
 | [stakater/Reloader](https://github.com/stakater/Reloader/pull/1288) | Kubernetes config reloads: a Webex alert sink (`ALERT_SINK=webex`), so reload alerts reach Webex without a translating proxy |
 | [stern/stern](https://github.com/stern/stern/pull/423) | Kubernetes log tailing: expand `~` in the `--template-file` path |
+| [logdyhq/logdy-core](https://github.com/logdyhq/logdy-core/pull/177) | Web log viewer: a host named in `--cors-origin` can open Logdy by name instead of getting `host not allowed`, while every other name is still refused to stop DNS rebinding |
 | [getsotto/sotto](https://github.com/getsotto/sotto/pull/862) | Secret manager CLI: test that `sotto run` injects secret values literally and warns about an overridden variable without leaking its value |
 | [version-fox/vfox](https://github.com/version-fox/vfox/pull/819) | CI: check the formatting of the Go, Lua and Bash scripts |
 | [cdklabs/cdk-from-cfn](https://github.com/cdklabs/cdk-from-cfn/pull/1379) | Emit `Fn::FindInMap` for mapping lookups whose keys are only known at deploy time |
