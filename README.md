@@ -634,12 +634,12 @@ flowchart LR
 | [stern/stern](https://github.com/stern/stern/pull/423) | Kubernetes log tailing: expand `~` in the `--template-file` path |
 | [logdyhq/logdy-core](https://github.com/logdyhq/logdy-core/pull/177) | Web log viewer: a host named in `--cors-origin` can open Logdy by name instead of getting `host not allowed`, while every other name is still refused to stop DNS rebinding |
 | [getsotto/sotto](https://github.com/getsotto/sotto/pull/862) | Secret manager CLI: test that `sotto run` injects secret values literally and warns about an overridden variable without leaking its value |
-| [version-fox/vfox](https://github.com/version-fox/vfox/pull/819) | CI: check the formatting of the Go, Lua and Bash scripts |
+| [version-fox/vfox](https://github.com/version-fox/vfox/pull/1277) | Release CI: the release job fails when a package upload to Gemfury fails, instead of passing with the package missing, plus [check the formatting of the Go, Lua and Bash scripts](https://github.com/version-fox/vfox/pull/819) |
 | [cdklabs/cdk-from-cfn](https://github.com/cdklabs/cdk-from-cfn/pull/1379) | Emit `Fn::FindInMap` for mapping lookups whose keys are only known at deploy time |
 | [itzg/docker-minecraft-server](https://github.com/itzg/docker-minecraft-server/pull/4416) | Docs: say `LEVEL` maps to `level-name`, plus [fix the first note on the Raspberry Pi page](https://github.com/itzg/docker-minecraft-server/pull/4415) |
 | [docker-library/official-images](https://github.com/docker-library/official-images/pull/22825) | `java-ca-certificates` test: ignore the HTTP status of the google.com request |
 | [docker-mailserver/docker-mailserver](https://github.com/docker-mailserver/docker-mailserver/pull/4868) | Apply `setup email restrict add send` on all ports, plus [re-apply `custom-commands.conf` when rspamd overrides change](https://github.com/docker-mailserver/docker-mailserver/pull/4869) |
-| [oliver006/redis_exporter](https://github.com/oliver006/redis_exporter/pull/1223) | Keep the Redis address out of the scrape error when it can't be parsed |
+| [oliver006/redis_exporter](https://github.com/oliver006/redis_exporter/pull/1252) | Redis metrics: one failing Lua script no longer stops the others, plus [one search index that fails `FT.INFO` no longer hides the ones after it](https://github.com/oliver006/redis_exporter/pull/1253) and [keep the Redis address out of the scrape error when it can't be parsed](https://github.com/oliver006/redis_exporter/pull/1223) |
 | [MustacheCase/zanadir](https://github.com/MustacheCase/zanadir/pull/709) | Grade FOSSA as enforcing only when it runs `fossa test` |
 | [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect/pull/24035) | Reject `--param` and `--job-variable` values without `=` in `prefect deployment run` |
 | [reviewdog/reviewdog](https://github.com/reviewdog/reviewdog/pull/3003) | Keep parsing after an errorformat line longer than 64 KiB |
