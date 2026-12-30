@@ -180,7 +180,7 @@ TILES = [
     ("3 yrs", "DevOps in production", "Sole DevOps engineer, Azure + AWS", (BLUE, VIOLET)),
     ("29 × 3", "container apps × environments", "85+ Terraform resources per env", (VIOLET, "#f0abfc")),
     ("10k+", "requests a day", "from 250+ users, with auto-rollback", ("#22d3ee", BLUE)),
-    ("9", "DevOps tools I built", "2 installable, 7 with public source", (GREEN, "#22d3ee")),
+    ("10", "DevOps tools I built", "2 installable, 8 with public source", (GREEN, "#22d3ee")),
     ("18", "benchmarked prototypes", "method, numbers and limits in each", (AMBER, "#fb923c")),
     ("70+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
 ]

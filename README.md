@@ -15,7 +15,7 @@
 
 ## 👋 About me
 
-<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 9 DevOps tools I built; 18 benchmarked prototypes; 70+ pull requests merged upstream" width="100%" />
+<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 10 DevOps tools I built; 18 benchmarked prototypes; 70+ pull requests merged upstream" width="100%" />
 
 I'm a DevOps engineer with **3 years** in cloud infrastructure. In my current role I'm the sole DevOps
 engineer on **ciATHENA**, an agentic AI analytics platform for life-sciences clients. I took it from its
