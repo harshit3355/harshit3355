@@ -15,7 +15,7 @@
 
 ## 👋 About me
 
-<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 9 DevOps tools I built; 18 benchmarked prototypes; 50+ pull requests merged upstream" width="100%" />
+<img src="assets/glance.svg" alt="At a glance: 3 years of DevOps in production; 29 container apps across 3 environments; 10k+ requests a day; 9 DevOps tools I built; 18 benchmarked prototypes; 70+ pull requests merged upstream" width="100%" />
 
 I'm a DevOps engineer with **3 years** in cloud infrastructure. In my current role I'm the sole DevOps
 engineer on **ciATHENA**, an agentic AI analytics platform for life-sciences clients. I took it from its
@@ -42,7 +42,7 @@ them on Medium, and contribute fixes upstream.
 - **Azure + AWS in production**: Container Apps, ECS Fargate, Terraform, GitHub Actions / Azure DevOps, OIDC, Entra SSO.
 - **AI infrastructure on regulated data**: Azure OpenAI and AWS Bedrock, ISO 27001 evidence, SOC 2 preparation.
 - **Certified**: AWS CloudOps Engineer – Associate, HashiCorp Terraform Associate (004).
-- **Proof beyond the day job**: two installable Kubernetes tools in Go (an Argo Rollouts canary plugin and a Vertical Pod Autoscaler memory recommender), eight more DevOps tools with public source (Argo CD, KEDA, HPA, image-signature admission, Azure what-if, KQL migration, LLM gateway budgets, Private Link DNS), 18 benchmarked open-source prototypes, 50+ PRs merged upstream, 28 technical articles.
+- **Proof beyond the day job**: two installable Kubernetes tools in Go (an Argo Rollouts canary plugin and a Vertical Pod Autoscaler memory recommender), eight more DevOps tools with public source (Argo CD, KEDA, HPA, image-signature admission, Azure what-if, KQL migration, LLM gateway budgets, Private Link DNS), 18 benchmarked open-source prototypes, 70+ PRs merged upstream, 28 technical articles.
 
 📬 [harshitnagila3355@gmail.com](mailto:harshitnagila3355@gmail.com) · [LinkedIn](https://linkedin.com/in/harshit555)
 
@@ -616,7 +616,7 @@ flowchart LR
 
 <a href="https://github.com/search?q=author%3Aharshit3355+is%3Apr+is%3Amerged+-user%3Aharshit3355&type=pullrequests"><img src="assets/merged.svg" alt="Merged upstream into: Argo CD, tflint, Prefect, Docker official images, docker-mailserver, reviewdog, helm-dashboard, kubecolor, cdk-from-cfn, ScyllaDB python-driver, redis_exporter, vfox, kor, docker-minecraft-server, Kavita, Consolonia" width="100%" /></a>
 
-**50+ pull requests merged** into other people's projects.
+**70+ pull requests merged** into other people's projects.
 [See every merged PR →](https://github.com/search?q=author%3Aharshit3355+is%3Apr+is%3Amerged+-user%3Aharshit3355&type=pullrequests)
 
 <details>

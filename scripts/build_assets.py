@@ -182,7 +182,7 @@ TILES = [
     ("10k+", "requests a day", "from 250+ users, with auto-rollback", ("#22d3ee", BLUE)),
     ("9", "DevOps tools I built", "2 installable, 7 with public source", (GREEN, "#22d3ee")),
     ("18", "benchmarked prototypes", "method, numbers and limits in each", (AMBER, "#fb923c")),
-    ("50+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
+    ("70+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
 ]
 
 
@@ -389,7 +389,7 @@ def merged():
     W, H, per = 1200, 352, 8  # 16 logos: 8 + 8 keeps two rows
     cw = (W - 96) / per
     b = [card_bg(W, H), text(48, 58, "Merged upstream into", 24, TEXT, 700),
-         text(W - 48, 58, "50+ pull requests", 20, BLUE, 700, anchor="end")]
+         text(W - 48, 58, "70+ pull requests", 20, BLUE, 700, anchor="end")]
     defs = [CARD_GRADIENT]
     for i, (owner, label) in enumerate(MERGED):
         cx, cy = 48 + cw * (i % per + .5), 136 + (i // per) * 126
