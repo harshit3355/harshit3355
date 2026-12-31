@@ -182,7 +182,7 @@ TILES = [
     ("10k+", "requests a day", "from 250+ users, with auto-rollback", ("#22d3ee", BLUE)),
     ("10", "DevOps tools I built", "2 installable, 8 with public source", (GREEN, "#22d3ee")),
     ("18", "benchmarked prototypes", "method, numbers and limits in each", (AMBER, "#fb923c")),
-    ("70+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
+    ("100+", "pull requests merged upstream", "Prefect, Docker, reviewdog, ScyllaDB", ("#f0abfc", VIOLET)),
 ]
 
 
@@ -375,7 +375,8 @@ MERGED = [("argoproj", "argo-cd"), ("terraform-linters", "tflint"), ("PrefectHQ"
           ("reviewdog", "reviewdog"), ("komodorio", "helm-dashboard"), ("kubecolor", "kubecolor"),
           ("cdklabs", "cdk-from-cfn"), ("scylladb", "python-driver"), ("oliver006", "redis_exporter"),
           ("version-fox", "vfox"), ("yonahd", "kor"), ("itzg", "minecraft-server"), ("Kareadita", "Kavita"),
-          ("Consolonia", "Consolonia")]
+          ("Consolonia", "Consolonia"), ("getsops", "sops"), ("amir20", "dozzle"),
+          ("k8sgpt-ai", "k8sgpt"), ("nicolargo", "glances"), ("woodpecker-ci", "woodpecker")]
 
 
 def avatar(owner):
@@ -386,10 +387,10 @@ def avatar(owner):
 
 
 def merged():
-    W, H, per = 1200, 352, 8  # 16 logos: 8 + 8 keeps two rows
+    W, H, per = 1200, 478, 7  # 21 logos: three rows of 7
     cw = (W - 96) / per
     b = [card_bg(W, H), text(48, 58, "Merged upstream into", 24, TEXT, 700),
-         text(W - 48, 58, "70+ pull requests", 20, BLUE, 700, anchor="end")]
+         text(W - 48, 58, "100+ pull requests", 20, BLUE, 700, anchor="end")]
     defs = [CARD_GRADIENT]
     for i, (owner, label) in enumerate(MERGED):
         cx, cy = 48 + cw * (i % per + .5), 136 + (i // per) * 126
